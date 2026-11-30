@@ -182,7 +182,7 @@ function renderExample(raw) {
   if (value === 'true' || value === 'false' || value === 'null' || value === 'undefined') return value;
   if (/^[\[{]/.test(value) && /[\]}]$/.test(value)) return value;
   if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-    return value;
+    return quote(value.slice(1, -1));
   }
   return quote(value);
 }
